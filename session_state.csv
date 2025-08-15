@@ -1,0 +1,6 @@
+session_date,session_type,student_id,workout_index,reps_left,time_left,session_elapsed
+2025-08-11,AM,1,0,1,22,
+2025-08-11,AM,4,2,0,0,
+2025-08-11,AM,5,1,0,0,
+2025-08-11,AM,8,0,1,18,
+2025-08-11,AM,session,,,,74

@@ -1,0 +1,85 @@
+{% extends 'base.html' %}
+{% block content %}
+  <h2 class="fw-bold mb-4 text-primary">🕒 Session Control Panel</h2>
+
+  <form method="post" action="{{ url_for('stop_timers') }}" style="margin-bottom: 1em;">
+    <input type="hidden" name="session_date" value="{{ session_date }}">
+    <input type="hidden" name="session_type" value="{{ session_type }}">
+    <button type="submit" class="btn btn-danger">Stop Timers</button>
+  </form>
+
+  <table class="table table-bordered text-center">
+    <thead class="table-dark">
+      <tr>
+        <th>Name</th>
+        <th>Status</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for s in students %}
+      <tr>
+        <td>{{ s.first_name }}</td>
+        <td id="status-{{ s.id }}">
+  {% if s.status == 'Completed' %}
+    <span class="text-success fw-bold">Completed</span>
+  {% else %}
+    {{ s.status }}
+  {% endif %}
+</td>
+<td>
+  {% if s.status == 'Completed' %}
+    <!-- no button when done -->
+    <span class="text-success">—</span>
+  {% else %}
+    <!-- pause/resume for Running or Paused -->
+    <button
+      id="btn-{{ s.id }}"
+      class="btn {{ 'btn-success' if s.status=='Paused' else 'btn-warning' }}"
+      onclick="toggleStatus({{ s.id }})"
+    >
+      {{ 'Resume ▶️' if s.status=='Paused' else 'Pause ⏸' }}
+    </button>
+  {% endif %}
+</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+  <script>
+    const states = {};
+
+    function toggleStatus(studentId) {
+      const current = states[studentId] || document.getElementById(`status-${studentId}`).innerText.toLowerCase();
+      const action = current === 'paused' ? 'resume' : 'pause';
+      fetch(`/${action}/${studentId}`, { method: 'POST' })
+        .then(res => res.json())
+        .then(() => {
+          const newState = action === 'pause' ? 'Paused' : 'Running';
+          states[studentId] = newState.toLowerCase();
+
+          document.getElementById(`status-${studentId}`).innerText = newState;
+
+          const btn = document.getElementById(`btn-${studentId}`);
+          btn.innerText = newState === 'Paused' ? 'Resume ▶️' : 'Pause ⏸';
+          btn.className = newState === 'Paused' ? 'btn btn-success' : 'btn btn-warning';
+        })
+        .catch(console.error);
+    }
+
+    setInterval(function() {
+    fetch(window.location.href)
+      .then(response => response.text())
+      .then(html => {
+        // Replace only the table body for efficiency
+        const parser = new DOMParser();
+        const doc = parser.parseFromString(html, 'text/html');
+        const newTbody = doc.querySelector('tbody');
+        if (newTbody) {
+          document.querySelector('tbody').innerHTML = newTbody.innerHTML;
+        }
+      });
+  }, 10000); // 10 seconds
+  </script>
+{% endblock %}
