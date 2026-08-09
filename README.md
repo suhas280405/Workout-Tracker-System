@@ -44,9 +44,54 @@ A full-featured Flask application to manage and track swim workouts for students
 
 
 
-## 🧪 How to Run
 
-1. **Clone the Repo**
-   ```bash
-   git clone https://github.com/yourusername/workout-tracker.git
-   cd workout-tracker
+## ▶️ How to run
+
+### 1) Prerequisites
+
+Make sure you have:
+
+- Python 3.9+
+- MySQL Server running
+- Tkinter support available for your Python install
+
+### 2) Install dependencies
+
+```bash
+pip install flask mysql-connector-python psutil
+```
+
+### 3) Prepare the database
+
+Create a MySQL database named `student_db` and make sure the credentials in the app match your local setup.
+
+The connection settings are currently defined in:
+
+- [app.py](app.py)
+- [timer_window.py](timer_window.py)
+
+### 4) Start the app
+
+```bash
+python app.py
+```
+
+Then open your browser at:
+
+```text
+http://127.0.0.1:5000/
+```
+
+## 🧱 Project structure
+
+- [app.py](app.py) – main Flask application and routes
+- [timer_window.py](timer_window.py) – fullscreen timer logic
+- [templates/](templates) – HTML templates for the web UI
+- [static/](static) – CSS and JavaScript assets
+- [screenshots/](screenshots) – project screenshots
+
+## 📝 Notes
+
+- The timer window uses Tkinter and is designed for a local display or a Raspberry Pi-style setup.
+- Session progress is saved so workouts can continue after a restart or interruption.
+- For production use, it is recommended to replace hard-coded secrets and database credentials with environment variables.
